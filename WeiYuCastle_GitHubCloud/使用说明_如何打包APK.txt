@@ -1,0 +1,32 @@
+=========================================================
+  维予城堡 v5.1 · GitHub 免费云端自动编译无白边 APK 指南
+  （电脑无需安装 Android Studio、Git 或任何开发环境）
+=========================================================
+
+【只需 4 步，2 分钟拿到 100% 铺满无白边的 APK】
+
+第 1 步：打开并登录 GitHub（https://github.com），
+        点击右上角「+」→「New repository」新建仓库：
+        - Repository name 填：WeiYuCastle
+        - 可选 Private（私密）或 Public（公开）
+        - 点底部绿色按钮「Create repository」创建。
+
+第 2 步：在新建好的空仓库页面，点击蓝色小字
+        「uploading an existing file」。
+
+第 3 步：在电脑上解压本压缩包，打开里面的 WeiYuCastle_GitHubCloud 文件夹，
+        按 Ctrl + A 全选里面的所有文件和文件夹（注意一定要包含 .github 文件夹！），
+        一起拖进网页的上传框里。
+        * 提示：不要把最外层的 WeiYuCastle_GitHubCloud 单个总文件夹拖进去，
+          而是要打开它，把里面的内容全选拖进去。
+        等底部文件列表加载完后，点绿色按钮「Commit changes」提交。
+
+第 4 步：提交完成后，点击仓库顶部的「Actions」标签页：
+        - 你会看到「Build WeiYuCastle APK」正在自动运行（黄色转圈）。
+        - 等待约 1~2 分钟，变成绿色对勾 ✅ 后，点进这条记录。
+        - 拉到页面最底部的「Artifacts」区域，点击「weiyu_castle_v5.1_apk」
+          即可下载压缩包，解压得到 weiyu_castle_v5.1.apk，传到手机安装即可！
+
+【传到手机安装提示】
+把 weiyu_castle_v5.1.apk 放到手机的 Download（下载）文件夹，
+用手机自带的「文件管理」打开安装，桌面图标 100% 铺满无白边！
