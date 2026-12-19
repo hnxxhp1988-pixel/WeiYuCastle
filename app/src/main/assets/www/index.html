@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff5f8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <title>维予城堡 v5.1 · 语数英三科全能版</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="splash" onclick="this.classList.add('hide')">
+    <img src="logo.png" alt="维予城堡" class="splash-logo" onerror="this.outerHTML='<div class=&quot;splash-logo&quot;>🏰🐰</div>'" />
+    <div class="splash-title">维予城堡 2.0</div>
+    <div class="splash-sub">小学三年级 → 高三 · 语文 + 数学 + 英语 · 模拟试卷 · AI造课 ✨</div>
+    <div class="splash-skip">轻触进入城堡</div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" onclick="Castle.App.goTab('home')">
+        <img src="logo.png" alt="Logo" class="brand-avatar" onerror="this.outerHTML='<div class=&quot;brand-avatar&quot;>🐰</div>'" />
+        <div style="min-width:0">
+          <div class="brand-title">维予城堡</div>
+          <div class="brand-sub" id="profileSub">小公主 · 三年级 Lv.1</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="pill pink" onclick="Castle.App.openAiCourse('english')">✨造课</button>
+        <button class="pill mint" id="accentBtn" onclick="Castle.App.toggleAccent()">🇺🇸 美音</button>
+        <button class="pill streak" onclick="Castle.App.goTab('home')">🔥 <span id="streakCount">1</span></button>
+        <button class="pill" onclick="Castle.App.goTab('home')">⭐ <span id="starCount">15</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <button class="side-nav-btn active" data-tab="home" onclick="Castle.App.goTab('home')"><span class="ico">🏰</span>城堡首页</button>
+        <button class="side-nav-btn" data-tab="chinese" onclick="Castle.App.goTab('chinese')"><span class="ico">📕</span>同步语文</button>
+        <button class="side-nav-btn" data-tab="english" onclick="Castle.App.goTab('english')"><span class="ico">📘</span>魔法英语</button>
+        <button class="side-nav-btn" data-tab="math" onclick="Castle.App.goTab('math')"><span class="ico">🧮</span>同步数学</button>
+        <button class="side-nav-btn" data-tab="exam" onclick="Castle.App.goTab('exam')"><span class="ico">📝</span>模拟试卷</button>
+        <button class="side-nav-btn" data-tab="profile" onclick="Castle.App.goTab('profile')"><span class="ico">⚙️</span>我的与设置</button>
+      </aside>
+      <main id="stage" class="stage"></main>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="bnav-btn active" data-tab="home" onclick="Castle.App.goTab('home')"><span class="ico">🏰</span>城堡</button>
+      <button class="bnav-btn" data-tab="chinese" onclick="Castle.App.goTab('chinese')"><span class="ico">📕</span>语文</button>
+      <button class="bnav-btn" data-tab="english" onclick="Castle.App.goTab('english')"><span class="ico">📘</span>英语</button>
+      <button class="bnav-btn" data-tab="math" onclick="Castle.App.goTab('math')"><span class="ico">🧮</span>数学</button>
+      <button class="bnav-btn" data-tab="exam" onclick="Castle.App.goTab('exam')"><span class="ico">📝</span>试卷</button>
+      <button class="bnav-btn" data-tab="profile" onclick="Castle.App.goTab('profile')"><span class="ico">⚙️</span>我的</button>
+    </nav>
+  </div>
+
+  <!-- AI Course Modal -->
+  <div id="aiCourseModal" class="modal-mask" onclick="if(event.target===this)Castle.App.closeModal('aiCourseModal')">
+    <div class="modal">
+      <div class="section-header"><div class="section-title">✨ DeepSeek AI 无限造课</div><button class="btn btn-soft btn-sm" onclick="Castle.App.closeModal('aiCourseModal')">关闭</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div class="field" style="margin:0"><label>学科</label>
+          <select id="aiCourseSubject" class="grade-select" style="width:100%;height:40px">
+            <option value="chinese">📕 语文新课文/古诗</option>
+            <option value="english">📘 英语新单元</option>
+            <option value="math">🧮 数学新专题</option>
+          </select>
+        </div>
+        <div class="field" style="margin:0"><label>年级</label><select id="aiCourseGrade" class="grade-select" style="width:100%;height:40px"></select></div>
+      </div>
+      <div class="field"><label>主题 / 知识点</label><input id="aiCourseTopic" class="text-input" style="width:100%" placeholder="如：魔法烘焙屋 / 鸡兔同笼 / 二次函数" /></div>
+      <button id="aiCourseBtn" class="btn btn-primary" style="width:100%" onclick="Castle.App.generateAICourse()">🪄 立即生成新课程</button>
+    </div>
+  </div>
+
+  <!-- AI Story Modal -->
+  <div id="aiStoryModal" class="modal-mask" onclick="if(event.target===this)Castle.App.closeModal('aiStoryModal')">
+    <div class="modal">
+      <div class="section-header"><div class="section-title">📖 AI 创作 6 页英文绘本</div><button class="btn btn-soft btn-sm" onclick="Castle.App.closeModal('aiStoryModal')">关闭</button></div>
+      <div class="field"><label>绘本主题</label><input id="aiStoryTopic" class="text-input" style="width:100%" placeholder="例如：独角兽云端野餐、糖果王国历险记" /></div>
+      <button id="aiStoryBtn" class="btn btn-primary" style="width:100%" onclick="Castle.App.generateAIStory()">✨ 生成有声绘本</button>
+    </div>
+  </div>
+
+  <!-- Modular Architecture Scripts (100% file:// & WebView Compatible) -->
+  <script src="js/data/curriculum_en.js"></script>
+  <script src="js/data/curriculum_math.js"></script>
+  <script src="js/data/curriculum_cn.js"></script>
+  <script src="js/core/db.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/ai.js"></script>
+  <script src="js/modules/home.js"></script>
+  <script src="js/modules/chinese.js"></script>
+  <script src="js/modules/english.js"></script>
+  <script src="js/modules/math.js"></script>
+  <script src="js/modules/exam.js"></script>
+  <script src="js/modules/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
